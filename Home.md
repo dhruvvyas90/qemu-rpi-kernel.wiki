@@ -1,6 +1,6 @@
 Welcome to the qemu-rpi-kernel wiki!
 
-Emulation could be necessary aspect of embedded system development and Qemu is the right open source tool to do so for linux based SBCs.
+Emulation is a necessary aspect of embedded system development and Qemu is the right open source tool to do so for linux based SBCs.
 
 To emulate RPi on Qemu, you will need two necessary files. 
 
@@ -25,7 +25,7 @@ You will have to download Qemu installer.
 
 Once, Qemu installed and you have necessary files for emulation as mentioned above, Follow these particular steps for emulating RPi.
 
-1. qemu-system-arm -kernel kernel-qemu -cpu arm1176 -m 256 -M versatilepb -no-reboot -serial stdio -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw init=/bin/bash" -hda <raspbian-image>.img
+1. `qemu-system-arm -kernel kernel-qemu -cpu arm1176 -m 256 -M versatilepb -no-reboot -serial stdio -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw init=/bin/bash" -hda image-file-name.img`
 
 2. You should get `#` prompt (bash) at the end of processing.
 
@@ -37,14 +37,14 @@ Once, Qemu installed and you have necessary files for emulation as mentioned abo
 
 6. Add these lines.
 
-`KERNEL=="sda", SYMLINK+="mmcblk0"
-KERNEL=="sda?", SYMLINK+="mmcblk0p%n"
-KERNEL=="sda2", SYMLINK+="root"`
+`KERNEL=="sda", SYMLINK+="mmcblk0"`
+`KERNEL=="sda?", SYMLINK+="mmcblk0p%n"`
+`KERNEL=="sda2", SYMLINK+="root"`
 
 7. `sudo power`
 
 8. Re-emulate by this command, 
-`qemu-system-arm -kernel kernel-qemu -cpu arm1176 -m 256 -M versatilepb -serial stdio -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw" -hda <raspbian-image>.img`
+`qemu-system-arm -kernel kernel-qemu -cpu arm1176 -m 256 -M versatilepb -serial stdio -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw" -hda image-file-name.img`
 
 Key notes :
 
