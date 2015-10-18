@@ -41,7 +41,7 @@ Once, Qemu installed and you have necessary files for emulation as mentioned abo
 `KERNEL=="sda?", SYMLINK+="mmcblk0p%n"`
 `KERNEL=="sda2", SYMLINK+="root"`
 
-7. `sudo power`
+7. `sudo poweroff`
 
 8. Re-emulate by this command, 
 `qemu-system-arm -kernel kernel-qemu -cpu arm1176 -m 256 -M versatilepb -serial stdio -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw" -hda image-file-name.img`
