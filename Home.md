@@ -38,7 +38,9 @@ Once, Qemu installed and you have necessary files for emulation as mentioned abo
 6. Add these lines.
 
 `KERNEL=="sda", SYMLINK+="mmcblk0"`
+
 `KERNEL=="sda?", SYMLINK+="mmcblk0p%n"`
+
 `KERNEL=="sda2", SYMLINK+="root"`
 
 7. `sudo poweroff`
