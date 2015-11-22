@@ -18,7 +18,7 @@ Steps :
 8. unmount /path/to/mnt
 
 Once done with this changes, you can emulate it on Qemu by,
-`qemu-system-arm -kernel kernel-qemu-4.1.7-jesssie -cpu arm1176 -m 256 -M versatilepb -serial stdio -append "root=/dev/sda2 rootfstype=ext4 rw" -hda <image-file-name.img>`
+`qemu-system-arm -kernel kernel-qemu-4.1.7-jessie -cpu arm1176 -m 256 -M versatilepb -serial stdio -append "root=/dev/sda2 rootfstype=ext4 rw" -hda <image-file-name.img>`
 
 Hope it helps.
    
