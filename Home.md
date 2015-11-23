@@ -2,7 +2,7 @@ Welcome to the qemu-rpi-kernel wiki!
 
 Emulation is a necessary aspect of embedded system development and Qemu is the right open source tool to do so for linux based SBCs.
 
-To emulate RPi on Qemu, you will need two necessary files. 
+To emulate RPi on Qemu, you will need these two files. 
 
 1) Rpi kernel 
 2) Rpi rootfs (That would be second portion of official .img file)
