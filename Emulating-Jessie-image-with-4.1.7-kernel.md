@@ -10,6 +10,7 @@ I'm assuming that you have:
 **Steps:**
 
 1. `fdisk -l <image-file>`. It should show output like this one :
+
 ```
 Disk 2015-11-21-raspbian-jessie.img: 3.7 GiB, 3934257152 bytes, 7684096 sectors
 Units: sectors of 1 * 512 = 512 bytes
@@ -23,7 +24,7 @@ Device                          Boot  Start     End Sectors  Size Id Type
 2015-11-21-raspbian-jessie.img2      131072 7684095 7553024  3.6G 83 Linux
 ```
 
-   The filesystem (.img2) starts at sector 131072, which equals 512 * 131072 = 67108864 bytes. Use this as the          offset, ie. `mount -v -o offset=67108864 -t ext4 <your-image-file.img > /path/to/mnt/`
+The filesystem (.img2) starts at sector 131072, which equals 512 * 131072 = 67108864 bytes. Use this as the          offset, ie. `mount -v -o offset=67108864 -t ext4 <your-image-file.img > /path/to/mnt/`
     
 2. `cd /path/to/mnt`
 3. `nano ./etc/ld.so.preload`
