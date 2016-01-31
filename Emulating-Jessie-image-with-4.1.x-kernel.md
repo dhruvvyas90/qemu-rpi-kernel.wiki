@@ -5,7 +5,7 @@ In order to prepare your image for the first time, you will need a Linux box (or
 I'm assuming that you have:
 
 1. Latest jessie image
-2. 4.1.7 qemu-kernel for versatilepb.
+2. 4.1.7 qemu-kernel / 4.1.13 qemu-kernel for versatilepb.
 
 **Steps:**
 
