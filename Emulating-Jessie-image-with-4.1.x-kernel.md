@@ -36,6 +36,6 @@ The filesystem (.img2) starts at sector 131072, which equals 512 * 131072 = 6710
 
 Once done with this changes, you can emulate it on Qemu by:
 
-> `qemu-system-arm -kernel </path/to/kernel/kernel-name> -cpu arm1176 -m 256 -M versatilepb -serial stdio -append "root=/dev/sda2 rootfstype=ext4 rw" -hda </path/to/image/image-file-name.img>`
+> `qemu-system-arm -kernel /path/to/kernel/kernel-name -cpu arm1176 -m 256 -M versatilepb -serial stdio -append "root=/dev/sda2 rootfstype=ext4 rw" -hda /path/to/image/image-file-name.img`
 
 Hope it helps.
