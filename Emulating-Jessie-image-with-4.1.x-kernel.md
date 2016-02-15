@@ -27,14 +27,14 @@ Device                          Boot  Start     End Sectors  Size Id Type
 The filesystem (.img2) starts at sector 131072, which equals 512 * 131072 = 67108864 bytes. Use this as the          offset, ie. `mount -v -o offset=67108864 -t ext4 your-image-file.img /path/to/mnt/`
     
 2. `cd /path/to/mnt`
-3. `nano ./etc/ld.so.preload`
+3. `sudo nano ./etc/ld.so.preload`
 4. Comment out every entry in it, `Ctrl-x` » `Y` to save and exit
-5. `nano ./etc/fstab`
+5. `sudo nano ./etc/fstab`
 6. Comment out entries containing `/dev/mmcblk`, `Ctrl-x` » `Y` to save and exit
 7. `cd ~`
-8. `unmount /path/to/mnt`
+8. `sudo umount /path/to/mnt`
 
-Once done with this changes, you can emulate it on Qemu by:
+Once done with these changes, you can emulate it on Qemu by:
 
 > `qemu-system-arm -kernel /path/to/kernel/kernel-name -cpu arm1176 -m 256 -M versatilepb -serial stdio -append "root=/dev/sda2 rootfstype=ext4 rw" -hda /path/to/image/image-file-name.img`
 
