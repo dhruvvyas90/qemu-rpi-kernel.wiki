@@ -25,9 +25,9 @@ sudo apt-get install qemu
 brew install qemu
   ```
 
-3) For Windows users:
+* For Windows users:
 
-Download Qemu installer.
+  Download Qemu installer.
 
 Once, Qemu installed and you have necessary files for emulation as mentioned above, Follow these particular steps for emulating RPi.
 
