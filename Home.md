@@ -44,14 +44,14 @@ qemu-system-arm -kernel kernel-qemu \
                 -hda image-file-name.img
   ```
 
-2. You should get `#` prompt (bash) at the end of processing.
+  You should get `#` prompt (bash) at the end of processing.
 
 3. Edit `/etc/ld.so.preload` by commenting (with # symbol) the 1st line, e.g.:
 
   ```
 # /usr/lib/arm-linux-gnueabihf/libcofi_rpi.so
 #
-# ...rest of the file
+# ... rest of the file
   ```
 
 4. Edit `/etc/udev/rules.d/90-qemu.rules` by adding the following lines:
@@ -68,8 +68,17 @@ KERNEL=="sda2", SYMLINK+="root"
 sudo poweroff
   ```
 
-6. Re-emulate by this command, 
-`qemu-system-arm -kernel kernel-qemu -cpu arm1176 -m 256 -M versatilepb -serial stdio -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw" -hda image-file-name.img`
+6. Re-emulate by running: 
+
+  ```
+qemu-system-arm -kernel kernel-qemu \
+                -cpu arm1176 \
+                -m 256 \
+                -M versatilepb \
+                -serial stdio \
+                -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw"
+                -hda image-file-name.img
+  ```
 
 ### Key notes
 
