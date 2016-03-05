@@ -33,7 +33,7 @@ Once QEMU is installed and you have necessary files for emulation as mentioned a
 
 1. Run:
 
-```
+  ```
 qemu-system-arm -kernel kernel-qemu \
                 -cpu arm1176 \
                 -m 256 \
@@ -42,17 +42,17 @@ qemu-system-arm -kernel kernel-qemu \
                 -serial stdio \
                 -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw init=/bin/bash" \
                 -hda image-file-name.img
-```
+  ```
 
 2. You should get `#` prompt (bash) at the end of processing.
 
 3. Edit `/etc/ld.so.preload` by commenting (with # symbol) the 1st line, e.g.:
 
-```
+  ```
 # /usr/lib/arm-linux-gnueabihf/libcofi_rpi.so
 #
 # ...rest of the file
-```
+  ```
 
 4. Edit `/etc/udev/rules.d/90-qemu.rules` by adding the following lines:
 
