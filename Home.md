@@ -35,13 +35,13 @@ Once QEMU is installed and you have necessary files for emulation as mentioned a
 
   ```
 qemu-system-arm -kernel kernel-qemu \
-                -cpu arm1176 \
-                -m 256 \
-                -M versatilepb \
-                -no-reboot \
-                -serial stdio \
-                -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw init=/bin/bash" \
-                -hda image-file-name.img
+                    -cpu arm1176 \
+                    -m 256 \
+                    -M versatilepb \
+                    -no-reboot \
+                    -serial stdio \
+                    -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw init=/bin/bash" \
+                    -hda image-file-name.img
   ```
 
   You should get `#` prompt (bash) at the end of processing.
@@ -72,12 +72,12 @@ sudo poweroff
 
   ```
 qemu-system-arm -kernel kernel-qemu \
-                -cpu arm1176 \
-                -m 256 \
-                -M versatilepb \
-                -serial stdio \
-                -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw"
-                -hda image-file-name.img
+                    -cpu arm1176 \
+                    -m 256 \
+                    -M versatilepb \
+                    -serial stdio \
+                    -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw"
+                    -hda image-file-name.img
   ```
 
 ### Key notes
