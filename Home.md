@@ -1,4 +1,4 @@
-Welcome to the qemu-rpi-kernel wiki!
+## Welcome to the qemu-rpi-kernel wiki!
 
 Emulation is a necessary aspect of embedded system development and QEMU is the right open source tool to do so for linux based SBCs.
 
@@ -9,25 +9,27 @@ To emulate RPi on QEMU, you will need these two files.
 
 If you want to emulate newer jessie images with 4.1.x kernel from this repo, you should prepare your image as per given on this [Emulating-Jessie-image-with-4.1.x-kernel](https://github.com/dhruvvyas90/qemu-rpi-kernel/wiki/Emulating-Jessie-image-with-4.1.x-kernel).
 
-You can probably download QEMU by using package manager as well.
+### Installation
 
-* For Ubuntu (generally, and OS based on Debian):
+* Ubuntu (generally, any OS based on Debian):
 
   ```sh
 sudo apt-get install qemu
   ```
 
-* For OS X:
+* OS X:
 
   ```sh
 brew install qemu
   ```
 
-* For Windows users:
+* Windows:
 
   Grab the latest QEMU from [official Download page](http://wiki.qemu.org/Download).
 
-Once QEMU is installed and you have necessary files for emulation as mentioned above, Follow these particular steps for emulating RPi.
+### Emulating
+
+Once QEMU is installed and you have necessary files for emulation as mentioned above, follow the following steps to emulate RPi.
 
 1. Run:
 
@@ -44,7 +46,13 @@ qemu-system-arm -kernel kernel-qemu \
 
 2. You should get `#` prompt (bash) at the end of processing.
 
-3. Edit `/etc/ld.so.preload` by commenting (with # symbol) the 1st line, `/usr/lib/arm-linux-gnueabihf/libcofi_rpi.so`.
+3. Edit `/etc/ld.so.preload` by commenting (with # symbol) the 1st line, e.g.:
+
+```
+# /usr/lib/arm-linux-gnueabihf/libcofi_rpi.so
+#
+# ...rest of the file
+```
 
 4. Edit `/etc/udev/rules.d/90-qemu.rules` by adding the following lines:
 
@@ -63,7 +71,7 @@ sudo poweroff
 6. Re-emulate by this command, 
 `qemu-system-arm -kernel kernel-qemu -cpu arm1176 -m 256 -M versatilepb -serial stdio -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw" -hda image-file-name.img`
 
-Key notes:
+### Key notes
 
 1. You can have maximum ram upto 256 only as there's a bug in versatilepb which doesn't allow to emulate more than 256 MB.
 2. You might want to set up ssh by adding this extra flag while using QEMU:
