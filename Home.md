@@ -77,7 +77,7 @@ qemu-system-arm -kernel kernel-qemu \
                     -M versatilepb \
                     -serial stdio \
                     -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw"
-                    -hda image-file-name.img
+                    -drive "file=image-file-name.img,index=0,media=disk,format=raw"
   ```
 
 ### Key notes
