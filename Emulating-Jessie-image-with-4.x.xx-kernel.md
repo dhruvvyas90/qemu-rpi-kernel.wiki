@@ -1,11 +1,11 @@
-To emulate Jessie image with 4.1.7 kernel in this repo, steps differ slightly compared to a lot of (and standard) wheezy emulating guides on the internet.
+To emulate Jessie image with 4.x.xx kernel in this repo, steps differ slightly compared to a lot of (and standard) wheezy emulating guides on the internet.
 
 In order to prepare your image for the first time, you will need a Linux box (or any other OS that can mount an ext4 file from a `.img` file).
 
 I'm assuming that you have:
 
 1. Latest jessie image
-2. 4.1.7 qemu-kernel / 4.1.13 qemu-kernel for versatilepb.
+2. 4.x.xx qemu-kernel for versatilepb.
 
 **Steps:**
 
