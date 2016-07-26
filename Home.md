@@ -7,7 +7,7 @@ To emulate RPi on QEMU, you will need these two files.
 * RPi kernel,
 * RPi rootfs (which would be a second portion of official .img file).
 
-If you want to emulate newer jessie images with 4.1.x kernel from this repo, you should prepare your image as per given on this [Emulating-Jessie-image-with-4.x.xx-kernel](https://github.com/dhruvvyas90/qemu-rpi-kernel/wiki/Emulating-Jessie-image-with-4.x.xx-kernel).
+If you want to emulate newer jessie images with 4.x.xx kernel from this repo, you should prepare your image as per given on this [Emulating-Jessie-image-with-4.x.xx-kernel](https://github.com/dhruvvyas90/qemu-rpi-kernel/wiki/Emulating-Jessie-image-with-4.x.xx-kernel).
 
 ### Installation
 
