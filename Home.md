@@ -13,15 +13,15 @@ If you want to emulate newer jessie images with 4.x.xx kernel from this repo, yo
 
 * Ubuntu (generally, any OS based on Debian):
 
-  ```sh
+```sh
 sudo apt-get install qemu
-  ```
+```
 
 * OS X:
 
-  ```sh
+```sh
 brew install qemu
-  ```
+```
 
 * Windows:
 
