@@ -38,4 +38,45 @@ Once done with these changes, you can emulate it on Qemu by:
 
 > `qemu-system-arm -kernel /path/to/kernel/kernel-name -cpu arm1176 -m 256 -M versatilepb -serial stdio -append "root=/dev/sda2 rootfstype=ext4 rw" -hda /path/to/image/image-file-name.img`
 
+**Mount using kpartx**
+
+Another option to mount Raspberry Pi image (tested with Jessie litte) is to use the `kpartx` tool (**kpartx** package on Debian, **sys-fs/multipath-tools** ebuild on Gentoo). All steps are done with **root** rights:
+
+1. create image partitions mappings (`-a` add mapping, `-v` makes verbose output to list mappings):
+
+    ```
+    kpartx -av 2017-07-05-raspbian-jessie-lite.img
+    add map loop0p1 (254:0): 0 85405 linear 7:0 8192
+    add map loop0p2 (254:1): 0 3276162 linear 7:0 94208```
+
+    As one can see, the tool creates two mappins:
+
+    + `loop0p1` -- first aprtition
+    + `loop0p2` -- second partition, this need to be mounted
+2. prepare partition to mount:
+
+    ```
+    mkdir /tmp/raspi
+    ```
+3. mount mapped partition:
+
+    ```
+    mount /dev/mapper/loop0p2 /tmp/raspi/
+    ```
+4. edit the `/tmp/raspi/etc/ld.so.preload` as described above
+5. after save changes and close editor unmount partition:
+
+    ```
+    umount /tmp/raspi
+    ```
+6. after unmounting partition close mappings:
+
+    ```
+    kpartx -dv 2017-07-05-raspbian-jessie-lite.img
+    del devmap : loop0p2
+    del devmap : loop0p1
+    loop deleted : /dev/loop0
+    ```
+7. Done, now you can boot your Raspberry Pi image in QEMU.
+
 Hope it helps.
