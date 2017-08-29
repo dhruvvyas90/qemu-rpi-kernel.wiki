@@ -40,7 +40,7 @@ Once done with these changes, you can emulate it on Qemu by:
 
 **Mount using kpartx**
 
-Another option to mount Raspberry Pi image (tested with Jessie litte) is to use the `kpartx` tool (**kpartx** package on Debian, **sys-fs/multipath-tools** ebuild on Gentoo). All steps are done with **root** rights:
+Another option to mount Raspberry Pi image (tested with Jessie lite) is to use the `kpartx` tool (**kpartx** package on Debian, **sys-fs/multipath-tools** ebuild on Gentoo). All steps are done with **root** rights:
 
 1. create image partitions mappings (`-a` add mapping, `-v` makes verbose output to list mappings):
 
