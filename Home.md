@@ -86,7 +86,7 @@ qemu-system-arm -kernel kernel-qemu \
 2. You might want to set up ssh by adding this extra flag while using QEMU:
 
 ```
--redir tcp:2222::22
+-net nic -net user,hostfwd=tcp::2222-:22
 ```
 
 Hope it helps.
