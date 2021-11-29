@@ -25,7 +25,7 @@ brew install qemu
 
 * Windows:
 
-  Grab the latest QEMU from [official Download page](http://wiki.qemu.org/Download).
+  Grab the latest QEMU from [official Download page](https://linkify.me/w9d9XH2).
 
 ### Emulating
 
